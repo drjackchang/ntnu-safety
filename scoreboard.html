@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>試教計分板（僅教師）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=6" />
+<style>
+  .sb-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 24px 0 8px; }
+  .sb-note { background: #fff; border-left: 8px solid var(--sun); border-radius: 16px; padding: 12px 18px; font-size: 15px; color: var(--soft); box-shadow: 0 2px 0 var(--line); margin: 16px 0; }
+  .tabs { display: inline-flex; background: #fff; border-radius: 999px; padding: 5px; box-shadow: 0 2px 0 var(--line); }
+  .tabs button { border: 0; background: none; font-size: 15px; font-weight: 700; padding: 8px 18px; border-radius: 999px; color: var(--soft); }
+  .tabs button.on { background: var(--accent); color: #fff; }
+  .rank { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 8px 0 26px; }
+  .rank div { background: #fff; border-radius: 14px; padding: 10px 14px; box-shadow: 0 2px 0 var(--line); font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+  .rank b { font-family: Fredoka, system-ui, sans-serif; font-size: 20px; color: var(--accent); }
+  .rank .no1 { box-shadow: 0 0 0 3px var(--sun); }
+  .teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; }
+  @media (max-width: 520px) { .teams { grid-template-columns: 1fr; } }
+  .team { background: #fff; border-radius: 20px; box-shadow: 0 2px 0 var(--line); overflow: hidden; }
+  .team-h { display: flex; gap: 12px; align-items: center; padding: 14px 18px; background: var(--accent); color: #fff; }
+  .team-h .ord { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--sun); color: var(--ink); display: grid; place-items: center; font-family: Fredoka, system-ui, sans-serif; font-weight: 600; }
+  .team-h .tt { min-width: 0; }
+  .team-h .tt b { display: block; line-height: 1.3; }
+  .team-h .tt small { opacity: .85; font-size: 13.5px; }
+  .team-h .tot { margin-left: auto; text-align: right; font-family: Fredoka, system-ui, sans-serif; font-size: 28px; font-weight: 600; line-height: 1; }
+  .team-h .tot small { display: block; font-family: "Noto Sans TC", sans-serif; font-size: 12px; font-weight: 400; opacity: .85; }
+  .team-b { padding: 14px 18px 18px; display: grid; gap: 10px; }
+  .crit { display: grid; grid-template-columns: 1fr 92px; gap: 10px; align-items: center; font-size: 15px; }
+  .crit span small { display: block; color: var(--muted); font-size: 12.5px; }
+  .crit input { padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; font-size: 17px; width: 100%; text-align: center; background: #fff; color: var(--ink); }
+  .crit input:focus, .team-b textarea:focus { border-color: var(--accent); outline: none; }
+  .team-b textarea { width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 9px 12px; font-size: 15px; resize: vertical; font-family: inherit; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 80px; }
+</style>
+</head>
+<body data-course="emi">
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand disp">試教計分板</div>
+    <nav class="quick-nav"><a href="index.html" class="cta">回課程首頁</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="sb-top">
+    <h1 class="disp" style="font-size:clamp(28px,5vw,40px);margin:0">試教計分板</h1>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="sb-note">分數只存在你這台裝置的瀏覽器裡，不會上傳，學生看不到。換裝置請用下方「匯出」再「匯入」。清除瀏覽器資料會讓分數消失，建議每場結束後匯出一份備份。</div>
+
+  <h2 class="disp" style="margin-top:28px">目前排名</h2>
+  <div class="rank" id="rank"></div>
+
+  <h2 class="disp" style="margin-top:34px"><span id="sessionTitle"></span></h2>
+  <div class="teams" id="teams"></div>
+
+  <div class="actions">
+    <button class="btn" id="exportCsv">匯出 CSV</button>
+    <button class="btn btn-secondary" id="exportJson">匯出備份 (JSON)</button>
+    <button class="btn btn-secondary" id="importBtn">匯入備份</button>
+    <input type="file" id="importFile" accept="application/json" hidden />
+    <button class="btn btn-ghost" id="clearAll">清除全部分數</button>
+  </div>
+</div>
+<script src="scoreboard.js?v=1"></script>
+</body>
+</html>
