@@ -852,6 +852,8 @@ function generateCoverCanvas(canvasEl, { title, sub, colorHex }) {
 
 // ---------- Submit progress (mailto — no server involved) ----------
 function applySubmitFormText(isEmi) {
+  const finalCallout = document.getElementById("finalCallout");
+  if (finalCallout) finalCallout.style.display = isEmi ? "flex" : "none";
   const callout = document.getElementById("midtermCallout");
   if (callout) {
     callout.style.display = "flex";

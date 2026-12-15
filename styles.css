@@ -195,3 +195,13 @@ details.preview pre { white-space: pre-wrap; word-break: break-word; background:
 .pres-title { font-weight: 600; margin: 2px 0 !important; }
 .pres-members { font-size: 14px; color: var(--soft); }
 @media (max-width: 420px) { .pres-grid { grid-template-columns: 1fr; } }
+
+/* ---------- final submission page ---------- */
+.fb-list { display: grid; gap: 14px; }
+.fb { background: var(--bg); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.fb .fb-h { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.fb .fb-h b { font-size: 17px; }
+.fb .fb-h small { color: var(--muted); font-size: 14px; }
+.fb textarea { background: #fff; }
+.fb.done { box-shadow: inset 4px 0 0 var(--mint); }
+.fb-count { font-size: 14px; font-weight: 700; color: var(--soft); }

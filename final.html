@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Final submission – Safety Education (EMI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body data-course="emi">
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand disp">Safety Education (EMI)</div>
+    <nav class="quick-nav">
+      <a href="#a">Your group</a>
+      <a href="#b">Peer feedback</a>
+      <a href="#send">Send</a>
+      <a href="index.html" class="cta">Course home</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="disp">Final submission</h1>
+  <p class="lead">One submission per group. Give your game’s link, then write feedback for each of the other groups. Your own group is left out automatically.</p>
+
+  <div class="report-howto">
+    <b>How it works</b>
+    <ol>
+      <li>Choose your group. Members and project title fill in; correct them if needed.</li>
+      <li>Paste the link to your game or website, and test that it opens without logging in.</li>
+      <li>Write feedback for every other group: one thing that worked well and one concrete suggestion.</li>
+      <li>Press <b>Open email</b>. Your email app opens with everything written and addressed to the instructor. If the text is long, the page copies it for you; paste it into the email body and send.</li>
+    </ol>
+    <p class="form-note">Nothing is sent from this page itself. Your answers are saved in this browser as you type. Fields marked * are required.</p>
+  </div>
+
+  <form class="report" id="reportForm" novalidate>
+
+    <fieldset id="a">
+      <legend>A. Your group and work</legend>
+      <div class="row">
+        <label>Group *
+          <select name="group" id="groupSelect"><option value="">Loading groups…</option></select>
+        </label>
+        <label>Project title *<input name="title" type="text" placeholder="Name of your game" /></label>
+      </div>
+      <label>Members *<textarea name="members" rows="2" placeholder="Names of everyone in the group"></textarea></label>
+      <label>Link to your game or website *<input name="url" type="url" placeholder="https://..." /></label>
+      <label>Link to your lesson plan or slides (optional)<input name="plan" type="url" placeholder="https://..." /></label>
+    </fieldset>
+
+    <fieldset id="b">
+      <legend>B. Feedback for the other groups</legend>
+      <p class="form-note" id="fbIntro">Choose your group above and the other groups will appear here.</p>
+      <div id="fbList" class="fb-list"></div>
+    </fieldset>
+
+    <fieldset id="send">
+      <legend>Send your submission</legend>
+      <div class="field-error" id="reportError" role="alert"></div>
+      <div class="btn-row">
+        <button class="btn" type="submit" id="openMailBtn">Open email</button>
+        <button class="btn btn-secondary" type="button" id="copyBtn">Copy text</button>
+        <button class="btn btn-secondary" type="button" id="downloadBtn">Download as .txt</button>
+        <button class="btn btn-ghost" type="button" id="clearBtn">Clear form</button>
+      </div>
+      <p class="form-note" id="reportNote"></p>
+      <details class="preview">
+        <summary>Preview the email text</summary>
+        <pre id="previewText"></pre>
+      </details>
+    </fieldset>
+
+  </form>
+</div>
+
+<script src="final.js?v=1"></script>
+</body>
+</html>
