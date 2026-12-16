@@ -220,7 +220,7 @@ const DATA = {
         "link": "https://synapse-beat-break.base44.app",
         "plans": [
           { "label": "Lesson plan (PDF)", "url": "files/EMI_Lesson_Plan_Group1.pdf" },
-          { "label": "Slides (Canva)", "url": "https://canva.link/3yvcyku7n35guoa" }
+          { "label": "Slides (Canva)", "url": "https://canva.link/3yvcyku7n35guoa", "img": "previews/g1-canva.jpg" }
         ],
         "img": "previews/g1.jpg",
         "color": "A6192E"
@@ -232,7 +232,7 @@ const DATA = {
         "topic": "Crowd Safety",
         "semester": "115-1",
         "link": "https://crowd-survival.vercel.app",
-        "plans": [{ "label": "Lesson plan / slides (Canva)", "url": "https://canva.link/i1kmi0rdwts2s2x" }],
+        "plans": [{ "label": "Lesson plan / slides (Canva)", "url": "https://canva.link/i1kmi0rdwts2s2x", "img": "previews/g6-canva.jpg" }],
         "img": "previews/g6.jpg",
         "color": "7d1322"
       },
@@ -801,6 +801,8 @@ function renderShowcase(d) {
   host.innerHTML = d.showcase.map((s) => {
     const plans = (s.plans || []).map((p) =>
       `<a class="sc-btn alt" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.label)} ↗</a>`).join("");
+    const decks = (s.plans || []).filter((p) => p.img).map((p) =>
+      `<a class="sc-deck" href="${escapeHtml(p.url)}" target="_blank" rel="noopener"><img src="${escapeHtml(p.img)}" alt="${escapeHtml(s.title + " – " + p.label)}" loading="lazy"></a>`).join("");
     return `
     <article class="showcase-card">
       <a class="sc-cover" href="${escapeHtml(s.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(s.title)}">
@@ -811,6 +813,7 @@ function renderShowcase(d) {
         <p class="sc-who">${escapeHtml(s.who)}</p>
         <p class="sc-meta">${s.topic ? escapeHtml(s.topic) + " · " : ""}${escapeHtml(s.semester)}</p>
         ${s.desc ? `<p class="sc-desc">${escapeHtml(s.desc)}</p>` : ""}
+        ${decks}
         <div class="sc-links">
           <a class="sc-btn" href="${escapeHtml(s.link)}" target="_blank" rel="noopener">${isEn ? "Play the game" : "開啟作品"} ↗</a>
           ${plans}
@@ -824,7 +827,7 @@ function renderShowcase(d) {
     generateCoverCanvas(c, { title: c.dataset.title, sub: c.dataset.who + " · " + c.dataset.semester, colorHex: c.dataset.color });
     if (s.img) { // real preview image replaces the generated cover once it loads; if the file is missing the cover stays
       const im = new Image();
-      im.className = "sc-img"; im.alt = s.title; im.loading = "lazy";
+      im.className = "sc-img"; im.alt = s.title; // no lazy loading: a detached lazy image never loads
       im.onload = () => c.replaceWith(im);
       im.src = s.img;
     }
