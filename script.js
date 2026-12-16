@@ -268,6 +268,7 @@ const DATA = {
         "semester": "114-1",
         "link": "https://app-3adf81f7.base44.app/",
         "plans": [],
+        "img": "previews/114-1.jpg",
         "color": "A6192E"
       },
       {
@@ -278,6 +279,7 @@ const DATA = {
         "semester": "114-1",
         "link": "https://food-safety-heroes-089b5c91.base44.app/",
         "plans": [],
+        "img": "previews/114-2.jpg",
         "color": "7d1322"
       },
       {
@@ -288,6 +290,7 @@ const DATA = {
         "semester": "114-1",
         "link": "https://cyber-fisher-gone-phishing-0aa85727.base44.app/",
         "plans": [],
+        "img": "previews/114-3.jpg",
         "color": "00337A"
       },
       {
@@ -298,6 +301,7 @@ const DATA = {
         "semester": "114-1",
         "link": "https://copy-f0a4f48d.base44.app",
         "plans": [],
+        "img": "previews/114-4.jpg",
         "color": "b8860b"
       },
       {
@@ -308,6 +312,7 @@ const DATA = {
         "semester": "114-1",
         "link": "https://safe-start-adventures-d66173e8.base44.app/",
         "plans": [],
+        "img": "previews/114-5.jpg",
         "color": "A6192E"
       },
       {
@@ -318,6 +323,7 @@ const DATA = {
         "semester": "114-1",
         "link": "https://sale-march-42698515.figma.site/",
         "plans": [],
+        "img": "previews/114-6.jpg",
         "color": "7d1322"
       },
       {
@@ -328,6 +334,7 @@ const DATA = {
         "semester": "114-1",
         "link": "https://safety-sparks-f472526c.base44.app/",
         "plans": [],
+        "img": "previews/114-7.jpg",
         "color": "00337A"
       }
     ],
