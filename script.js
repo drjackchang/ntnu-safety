@@ -218,7 +218,10 @@ const DATA = {
         "topic": "Traffic Safety",
         "semester": "115-1",
         "link": "https://synapse-beat-break.base44.app",
-        "plans": [{ "label": "Lesson plan (Canva)", "url": "https://canva.link/3yvcyku7n35guoa" }],
+        "plans": [
+          { "label": "Lesson plan (PDF)", "url": "files/EMI_Lesson_Plan_Group1.pdf" },
+          { "label": "Slides (Canva)", "url": "https://canva.link/3yvcyku7n35guoa" }
+        ],
         "img": "previews/g1.jpg",
         "color": "A6192E"
       },
@@ -229,7 +232,7 @@ const DATA = {
         "topic": "Crowd Safety",
         "semester": "115-1",
         "link": "https://crowd-survival.vercel.app",
-        "plans": [{ "label": "Lesson plan (Canva)", "url": "https://canva.link/i1kmi0rdwts2s2x" }],
+        "plans": [{ "label": "Lesson plan / slides (Canva)", "url": "https://canva.link/i1kmi0rdwts2s2x" }],
         "img": "previews/g6.jpg",
         "color": "7d1322"
       },
@@ -241,8 +244,7 @@ const DATA = {
         "semester": "115-1",
         "link": "https://safe-kitchen-dash.base44.app",
         "plans": [
-          { "label": "Lesson plan (Google Doc)", "url": "https://docs.google.com/document/d/1w0G-mCBm6myuQyODKCRvdoL8E_toBkBOiPYDeRKwfKU/edit?usp=sharing" },
-          { "label": "Slides (Canva)", "url": "https://canva.link/6owe70x84z17j5a" }
+          { "label": "Lesson plan (Google Doc)", "url": "https://docs.google.com/document/d/1w0G-mCBm6myuQyODKCRvdoL8E_toBkBOiPYDeRKwfKU/edit?usp=sharing" }
         ],
         "img": "previews/g8.jpg",
         "color": "00337A"
