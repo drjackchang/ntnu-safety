@@ -215,3 +215,7 @@ details.preview pre { white-space: pre-wrap; word-break: break-word; background:
 .fb textarea { background: #fff; }
 .fb.done { box-shadow: inset 4px 0 0 var(--mint); }
 .fb-count { font-size: 14px; font-weight: 700; color: var(--soft); }
+
+.sc-sem { margin: 28px 0 12px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+.sc-sem:first-child { margin-top: 0; }
+.sc-sem span { background: var(--sun); color: var(--ink); padding: 4px 14px; border-radius: 999px; }

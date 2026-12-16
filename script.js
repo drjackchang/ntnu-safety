@@ -259,6 +259,76 @@ const DATA = {
         "plans": [],
         "img": "previews/g10.jpg",
         "color": "b8860b"
+      },
+      {
+        "id": "emi-114-1",
+        "title": "Water Safety",
+        "who": "",
+        "topic": "",
+        "semester": "114-1",
+        "link": "https://app-3adf81f7.base44.app/",
+        "plans": [],
+        "color": "A6192E"
+      },
+      {
+        "id": "emi-114-2",
+        "title": "Food Safety",
+        "who": "",
+        "topic": "",
+        "semester": "114-1",
+        "link": "https://food-safety-heroes-089b5c91.base44.app/",
+        "plans": [],
+        "color": "7d1322"
+      },
+      {
+        "id": "emi-114-3",
+        "title": "Cyber Safety",
+        "who": "",
+        "topic": "",
+        "semester": "114-1",
+        "link": "https://cyber-fisher-gone-phishing-0aa85727.base44.app/",
+        "plans": [],
+        "color": "00337A"
+      },
+      {
+        "id": "emi-114-4",
+        "title": "Traffic Safety",
+        "who": "",
+        "topic": "",
+        "semester": "114-1",
+        "link": "https://copy-f0a4f48d.base44.app",
+        "plans": [],
+        "color": "b8860b"
+      },
+      {
+        "id": "emi-114-5",
+        "title": "Drug Safety",
+        "who": "",
+        "topic": "",
+        "semester": "114-1",
+        "link": "https://safe-start-adventures-d66173e8.base44.app/",
+        "plans": [],
+        "color": "A6192E"
+      },
+      {
+        "id": "emi-114-6",
+        "title": "Disaster Preparedness",
+        "who": "",
+        "topic": "",
+        "semester": "114-1",
+        "link": "https://sale-march-42698515.figma.site/",
+        "plans": [],
+        "color": "7d1322"
+      },
+      {
+        "id": "emi-114-7",
+        "title": "Home Safety",
+        "who": "",
+        "topic": "",
+        "semester": "114-1",
+        "link": "https://safety-sparks-f472526c.base44.app/",
+        "plans": [],
+        "color": "00337A"
       }
     ],
     "presentations": {
@@ -279,17 +349,7 @@ const DATA = {
           { "order": 10, "time": "17:40–18:00", "group": "Group 8", "topic": "Food Safety", "title": "Safe View Path / 食品安全互動遊戲", "members": "陳蓉蓉 (Violet)、陳芳兒 (Krysie)、余麗芳 (Claire)" }
         ] }
       ]
-    },
-    "groups": [
-      {
-        "name": "Group 1",
-        "members": "EXAMPLE Student A, EXAMPLE Student B"
-      },
-      {
-        "name": "Group 2",
-        "members": "EXAMPLE Student C, EXAMPLE Student D"
-      }
-    ]
+    }
   },
   "grad": {
     "brand": "安全教育專題研究",
@@ -495,7 +555,6 @@ const DATA = {
         "color": "00337A"
       }
     ],
-    "groups": null,
     "presentations": null
   }
 };
@@ -680,7 +739,6 @@ function renderAll() {
   setText("expandAll", isEmi ? "Expand all" : "全部展開");
   setText("collapseAll", isEmi ? "Collapse all" : "全部收合");
   setText("showcaseHeading", isEmi ? "Student showcase" : "歷年學生成果");
-  setText("groupsHeading", "This semester's groups");
   setText("presentationsHeading", "Final presentation schedule");
   setText("referencesHeading", isEmi ? "References" : "參考書目");
   setText("submitHeading", isEmi ? "Submit progress" : "進度回報");
@@ -692,7 +750,6 @@ function renderAll() {
   renderAiPolicy(d);
   renderMaterials(d, isEmi);
   renderShowcase(d);
-  renderGroups(d, isEmi);
   renderPresentations(d, isEmi);
   renderReferences(d);
   applySubmitFormText(isEmi);
@@ -798,20 +855,20 @@ function renderShowcase(d) {
   const host = document.getElementById("showcaseGrid");
   if (!d.showcase.length) { host.innerHTML = `<p class="empty-state">No projects yet.</p>`; return; }
   const isEn = document.body.dataset.course !== "grad";
-  host.innerHTML = d.showcase.map((s) => {
+  const card = (s) => {
     const plans = (s.plans || []).map((p) =>
       `<a class="sc-btn alt" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.label)} ↗</a>`).join("");
     const decks = (s.plans || []).filter((p) => p.img).map((p) =>
       `<a class="sc-deck" href="${escapeHtml(p.url)}" target="_blank" rel="noopener"><img src="${escapeHtml(p.img)}" alt="${escapeHtml(s.title + " – " + p.label)}" loading="lazy"></a>`).join("");
     return `
-    <article class="showcase-card">
+    <article class="showcase-card" data-id="${escapeHtml(s.id)}">
       <a class="sc-cover" href="${escapeHtml(s.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(s.title)}">
-        <canvas width="400" height="200" data-title="${escapeHtml(s.title)}" data-who="${escapeHtml(s.who)}" data-semester="${escapeHtml(s.semester)}" data-color="${escapeHtml(s.color)}"></canvas>
+        <canvas width="400" height="200" data-title="${escapeHtml(s.title)}" data-who="${escapeHtml(s.who || "")}" data-semester="${escapeHtml(s.semester)}" data-color="${escapeHtml(s.color)}"></canvas>
       </a>
       <div class="sc-body">
         <h3 class="sc-title">${escapeHtml(s.title)}</h3>
-        <p class="sc-who">${escapeHtml(s.who)}</p>
-        <p class="sc-meta">${s.topic ? escapeHtml(s.topic) + " · " : ""}${escapeHtml(s.semester)}</p>
+        ${s.who ? `<p class="sc-who">${escapeHtml(s.who)}</p>` : ""}
+        ${s.topic ? `<p class="sc-meta">${escapeHtml(s.topic)}</p>` : ""}
         ${s.desc ? `<p class="sc-desc">${escapeHtml(s.desc)}</p>` : ""}
         ${decks}
         <div class="sc-links">
@@ -820,11 +877,16 @@ function renderShowcase(d) {
         </div>
       </div>
     </article>`;
-  }).join("");
-  host.querySelectorAll(".showcase-card").forEach((card, i) => {
-    const s = d.showcase[i];
-    const c = card.querySelector("canvas");
-    generateCoverCanvas(c, { title: c.dataset.title, sub: c.dataset.who + " · " + c.dataset.semester, colorHex: c.dataset.color });
+  };
+  // group by semester, newest first (e.g. 115-1 before 114-1)
+  const sems = [...new Set(d.showcase.map((s) => s.semester))].sort().reverse();
+  host.innerHTML = sems.map((sem) => `
+    <h3 class="sc-sem disp"><span>${escapeHtml(sem)}</span></h3>
+    <div class="grid">${d.showcase.filter((s) => s.semester === sem).map(card).join("")}</div>`).join("");
+  host.querySelectorAll(".showcase-card").forEach((el) => {
+    const s = d.showcase.find((x) => x.id === el.dataset.id);
+    const c = el.querySelector("canvas");
+    generateCoverCanvas(c, { title: c.dataset.title, sub: [c.dataset.who, c.dataset.semester].filter(Boolean).join(" · "), colorHex: c.dataset.color });
     if (s.img) { // real preview image replaces the generated cover once it loads; if the file is missing the cover stays
       const im = new Image();
       im.className = "sc-img"; im.alt = s.title; // no lazy loading: a detached lazy image never loads
@@ -832,15 +894,6 @@ function renderShowcase(d) {
       im.src = s.img;
     }
   });
-}
-
-function renderGroups(d, isEmi) {
-  const heading = document.getElementById("groupsHeading");
-  const host = document.getElementById("groupsGrid");
-  if (!isEmi || !d.groups) { heading.style.display = "none"; host.innerHTML = ""; return; }
-  heading.style.display = "flex";
-  host.innerHTML = d.groups.map((g) => `
-    <div class="group-card"><p class="group-name">${escapeHtml(g.name)}</p><p class="group-members">${escapeHtml(g.members)}</p></div>`).join("");
 }
 
 function renderPresentations(d, isEmi) {
