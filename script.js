@@ -212,22 +212,51 @@ const DATA = {
     ],
     "showcase": [
       {
-        "id": "ex-emi-1",
-        "title": "EXAMPLE — Water Safety Escape Room",
-        "who": "Group 3 · Chen, Wu, Lin",
-        "semester": "114-1",
-        "desc": "Replace this with a real past project, or delete it.",
-        "link": "https://example.com",
+        "id": "emi-g1",
+        "title": "No Break Beat / 失速節拍",
+        "who": "Group 1 · 曹詠淇 (Oge)、陳亭孜 (Gigi)",
+        "topic": "Traffic Safety",
+        "semester": "115-1",
+        "link": "https://synapse-beat-break.base44.app",
+        "plans": [{ "label": "Lesson plan (Canva)", "url": "https://canva.link/3yvcyku7n35guoa" }],
+        "img": "previews/g1.jpg",
         "color": "A6192E"
       },
       {
-        "id": "ex-emi-2",
-        "title": "EXAMPLE — Fire Drill Simulator",
-        "who": "Group 5 · Huang, Chang",
-        "semester": "114-1",
-        "desc": "Replace this with a real past project, or delete it.",
-        "link": "https://example.com",
+        "id": "emi-g6",
+        "title": "Crowd Ops Master / 群眾安全與兒童防護",
+        "who": "Group 6 · 彭品瑄 (Emma)、彭宥慈 (Eunice)、馬崇予 (Cookie)",
+        "topic": "Crowd Safety",
+        "semester": "115-1",
+        "link": "https://crowd-survival.vercel.app",
+        "plans": [{ "label": "Lesson plan (Canva)", "url": "https://canva.link/i1kmi0rdwts2s2x" }],
+        "img": "previews/g6.jpg",
         "color": "7d1322"
+      },
+      {
+        "id": "emi-g8",
+        "title": "Safe View Path / 食品安全互動遊戲",
+        "who": "Group 8 · 陳蓉蓉 (Violet)、陳芳兒 (Krysie)、余麗芳 (Claire)",
+        "topic": "Food Safety",
+        "semester": "115-1",
+        "link": "https://safe-kitchen-dash.base44.app",
+        "plans": [
+          { "label": "Lesson plan (Google Doc)", "url": "https://docs.google.com/document/d/1w0G-mCBm6myuQyODKCRvdoL8E_toBkBOiPYDeRKwfKU/edit?usp=sharing" },
+          { "label": "Slides (Canva)", "url": "https://canva.link/6owe70x84z17j5a" }
+        ],
+        "img": "previews/g8.jpg",
+        "color": "00337A"
+      },
+      {
+        "id": "emi-g10",
+        "title": "Kitchen Safety",
+        "who": "Group 10 · 阮范燕薇 (Victoria)、吳其諭 (Zellie)、張芊宥 (Yoyo)",
+        "topic": "Food & Drug Safety",
+        "semester": "115-1",
+        "link": "https://safe-kitchen-tycoon.base44.app",
+        "plans": [],
+        "img": "previews/g10.jpg",
+        "color": "b8860b"
       }
     ],
     "presentations": {
@@ -766,13 +795,37 @@ function renderMaterials(d, isEmi) {
 function renderShowcase(d) {
   const host = document.getElementById("showcaseGrid");
   if (!d.showcase.length) { host.innerHTML = `<p class="empty-state">No projects yet.</p>`; return; }
-  host.innerHTML = d.showcase.map((s) => `
-    <a class="showcase-card" href="${escapeHtml(s.link)}" target="_blank" rel="noopener">
-      <canvas width="400" height="200" data-title="${escapeHtml(s.title)}" data-who="${escapeHtml(s.who)}" data-semester="${escapeHtml(s.semester)}" data-color="${escapeHtml(s.color)}"></canvas>
-      <div class="meta"><span>${escapeHtml(s.semester)}</span><span>${escapeHtml(s.who)}</span></div>
-    </a>`).join("");
-  host.querySelectorAll("canvas").forEach((c) => {
+  const isEn = document.body.dataset.course !== "grad";
+  host.innerHTML = d.showcase.map((s) => {
+    const plans = (s.plans || []).map((p) =>
+      `<a class="sc-btn alt" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.label)} ↗</a>`).join("");
+    return `
+    <article class="showcase-card">
+      <a class="sc-cover" href="${escapeHtml(s.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(s.title)}">
+        <canvas width="400" height="200" data-title="${escapeHtml(s.title)}" data-who="${escapeHtml(s.who)}" data-semester="${escapeHtml(s.semester)}" data-color="${escapeHtml(s.color)}"></canvas>
+      </a>
+      <div class="sc-body">
+        <h3 class="sc-title">${escapeHtml(s.title)}</h3>
+        <p class="sc-who">${escapeHtml(s.who)}</p>
+        <p class="sc-meta">${s.topic ? escapeHtml(s.topic) + " · " : ""}${escapeHtml(s.semester)}</p>
+        ${s.desc ? `<p class="sc-desc">${escapeHtml(s.desc)}</p>` : ""}
+        <div class="sc-links">
+          <a class="sc-btn" href="${escapeHtml(s.link)}" target="_blank" rel="noopener">${isEn ? "Play the game" : "開啟作品"} ↗</a>
+          ${plans}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  host.querySelectorAll(".showcase-card").forEach((card, i) => {
+    const s = d.showcase[i];
+    const c = card.querySelector("canvas");
     generateCoverCanvas(c, { title: c.dataset.title, sub: c.dataset.who + " · " + c.dataset.semester, colorHex: c.dataset.color });
+    if (s.img) { // real preview image replaces the generated cover once it loads; if the file is missing the cover stays
+      const im = new Image();
+      im.className = "sc-img"; im.alt = s.title; im.loading = "lazy";
+      im.onload = () => c.replaceWith(im);
+      im.src = s.img;
+    }
   });
 }
 
