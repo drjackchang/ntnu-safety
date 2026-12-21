@@ -261,6 +261,17 @@ const DATA = {
         "color": "b8860b"
       },
       {
+        "id": "emi-g3",
+        "title": "Water Safety Hero / 水域安全情境模擬",
+        "who": "Group 3 · 黃御哲 (Alan)",
+        "topic": "Water Safety",
+        "semester": "115-1",
+        "link": "https://screeching-safe-water-hero.base44.app",
+        "plans": [{ "label": "Lesson plan (Google Doc)", "url": "https://docs.google.com/document/d/1akgonpP4MoKgRhswkhenfHeDiCvapWmUcTLqK9kIAL0/edit?usp=sharing" }],
+        "img": "previews/g3.jpg",
+        "color": "0b6e99"
+      },
+      {
         "id": "emi-phd3",
         "title": "Water Safety Challenge / 水域安全大挑戰",
         "who": "Group 博三三人組 · 楊尚樵、全筱曼、游祖恩",
