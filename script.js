@@ -581,7 +581,7 @@ const DATA = {
         "topic": "防災安全（國中）",
         "semester": "115-1",
         "link": "https://notorious-quake-escape-hero.base44.app",
-        "plans": [],
+        "plans": [{ "label": "教案 (PDF)", "url": "files/Grad_Lesson_Plan_Wang_Hsuan-Yu.pdf" }],
         "img": "previews/grad-wang.jpg",
         "color": "00337A"
       }
