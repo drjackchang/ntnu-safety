@@ -268,6 +268,7 @@ const DATA = {
         "semester": "115-1",
         "link": "https://sea-breeze-quiz-tw.needbello.chatgpt.site/",
         "plans": [],
+        "img": "previews/g-phd3.jpg",
         "color": "0b6e99"
       },
       {
