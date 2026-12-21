@@ -272,6 +272,17 @@ const DATA = {
         "color": "0b6e99"
       },
       {
+        "id": "emi-g7",
+        "title": "Medication Safety Cave / 藥安洞窟",
+        "who": "Group 7 · 賴宸浩 (Bert)、雷博鈞 (Ray)",
+        "topic": "Food & Drug Safety",
+        "semester": "115-1",
+        "link": "https://ingenious-med-quest-cave.base44.app",
+        "plans": [{ "label": "Lesson plan (Google Doc)", "url": "https://docs.google.com/document/d/1C9jNIcDxEGFzVo5gSIJK0Jr3jp8yq6Pv/edit" }],
+        "img": "previews/g7.jpg",
+        "color": "8a5a12"
+      },
+      {
         "id": "emi-phd3",
         "title": "Water Safety Challenge / 水域安全大挑戰",
         "who": "Group 博三三人組 · 楊尚樵、全筱曼、游祖恩",
