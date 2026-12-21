@@ -261,6 +261,16 @@ const DATA = {
         "color": "b8860b"
       },
       {
+        "id": "emi-phd3",
+        "title": "Water Safety Challenge / 水域安全大挑戰",
+        "who": "Group 博三三人組 · 楊尚樵、全筱曼、游祖恩",
+        "topic": "Water Safety",
+        "semester": "115-1",
+        "link": "https://sea-breeze-quiz-tw.needbello.chatgpt.site/",
+        "plans": [],
+        "color": "0b6e99"
+      },
+      {
         "id": "emi-114-1",
         "title": "Water Safety",
         "who": "",
