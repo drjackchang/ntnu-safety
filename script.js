@@ -575,12 +575,14 @@ const DATA = {
     ],
     "showcase": [
       {
-        "id": "ex-grad-1",
-        "title": "EXAMPLE — 職場安全介入方案",
-        "who": "王小明",
-        "semester": "114-1",
-        "desc": "請替換為真實過往成果，或刪除此列。",
-        "link": "https://example.com",
+        "id": "grad-115-wang",
+        "title": "A1 居家強震大搜查：小人偶防災冒險",
+        "who": "衛教碩一 王宣又",
+        "topic": "防災安全（國中）",
+        "semester": "115-1",
+        "link": "https://notorious-quake-escape-hero.base44.app",
+        "plans": [],
+        "img": "previews/grad-wang.jpg",
         "color": "00337A"
       }
     ],
