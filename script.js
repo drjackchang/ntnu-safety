@@ -283,6 +283,17 @@ const DATA = {
         "color": "8a5a12"
       },
       {
+        "id": "emi-g2",
+        "title": "Sober Steer Path / 交通安全專案",
+        "who": "Group 2 · 許恩維 (Andrew)、康牧恩 (Solomon)、王奕婷 (Iris)",
+        "topic": "Traffic Safety",
+        "semester": "115-1",
+        "link": "https://copy-65cdce00.base44.app/",
+        "plans": [],
+        "img": "previews/g2.jpg",
+        "color": "A6192E"
+      },
+      {
         "id": "emi-phd3",
         "title": "Water Safety Challenge / 水域安全大挑戰",
         "who": "Group 博三三人組 · 楊尚樵、全筱曼、游祖恩",
