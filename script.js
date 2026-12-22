@@ -305,6 +305,17 @@ const DATA = {
         "color": "e07a1f"
       },
       {
+        "id": "emi-g11",
+        "title": "Cyber Lockdown / Cyber Safety Escape Room",
+        "who": "Group 11 · 楊雅涵、許秀華",
+        "topic": "Cyber Safety",
+        "semester": "115-1",
+        "link": "https://tidy-cyber-lockdown-quest.base44.app",
+        "plans": [{ "label": "Slides (Canva)", "url": "https://canva.link/qgb6jiabwz1x1o7", "img": "previews/g11-canva.jpg" }],
+        "img": "previews/g11.jpg",
+        "color": "1e3a8a"
+      },
+      {
         "id": "emi-phd3",
         "title": "Water Safety Challenge / 水域安全大挑戰",
         "who": "Group 博三三人組 · 楊尚樵、全筱曼、游祖恩",
