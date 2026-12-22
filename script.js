@@ -606,6 +606,17 @@ const DATA = {
         "plans": [{ "label": "教案 (PDF)", "url": "files/Grad_Lesson_Plan_Wang_Hsuan-Yu.pdf" }],
         "img": "previews/grad-wang.jpg",
         "color": "00337A"
+      },
+      {
+        "id": "grad-115-chang",
+        "title": "數位迷城：你正在被設局！",
+        "who": "張舒婷",
+        "topic": "資訊安全（國小三、四年級）",
+        "semester": "115-1",
+        "link": "games/digital-maze.html",
+        "plans": [],
+        "img": "previews/grad-chang.jpg",
+        "color": "4b2e83"
       }
     ],
     "presentations": null
