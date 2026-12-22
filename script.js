@@ -632,6 +632,20 @@ const DATA = {
         ],
         "img": "previews/grad-huang.jpg",
         "color": "b22222"
+      },
+      {
+        "id": "grad-115-hung",
+        "title": "食安特務：我的日常飲食任務",
+        "who": "洪翊芸",
+        "topic": "食品安全（國中九年級）",
+        "semester": "115-1",
+        "link": "https://yiyun9299-arch.github.io/food-safety-game-new/index.html",
+        "plans": [
+          { "label": "教案 (PDF)", "url": "files/Grad_Lesson_Plan_Hung_Yi-Yun.pdf" },
+          { "label": "簡報 (Canva)", "url": "https://canva.link/qlavol4ft15mr5g", "img": "previews/grad-hung-canva.jpg" }
+        ],
+        "img": "previews/grad-hung.jpg",
+        "color": "c2410c"
       }
     ],
     "presentations": null
