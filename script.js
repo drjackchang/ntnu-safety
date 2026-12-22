@@ -617,6 +617,21 @@ const DATA = {
         "plans": [],
         "img": "previews/grad-chang.jpg",
         "color": "4b2e83"
+      },
+      {
+        "id": "grad-115-huang",
+        "title": "FIRE FIGHTER－火場救援大作戰",
+        "who": "黃瑞明",
+        "topic": "火災安全（國中）",
+        "semester": "115-1",
+        "link": "https://sites.google.com/view/httpssites12333333333333/full-page-embed",
+        "plans": [
+          { "label": "教案 (PDF)", "url": "files/Grad_Lesson_Plan_Huang_Jui-Ming.pdf" },
+          { "label": "簡報 (PDF)", "url": "files/Grad_Slides_Huang_Jui-Ming.pdf" },
+          { "label": "補充：校園火災逃生任務", "url": "https://fire-escape.amplify.app/" }
+        ],
+        "img": "previews/grad-huang.jpg",
+        "color": "b22222"
       }
     ],
     "presentations": null
