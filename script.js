@@ -294,6 +294,17 @@ const DATA = {
         "color": "A6192E"
       },
       {
+        "id": "emi-g5",
+        "title": "Bento Defence: Lunch Safety Mission",
+        "who": "Group 5 · 陳歆淇 (Cynthia)",
+        "topic": "Food & Drug Safety",
+        "semester": "115-1",
+        "link": "https://bento-guard-squad.base44.app/",
+        "plans": [{ "label": "Lesson plan (Pages file)", "url": "https://drive.google.com/file/d/16XZu_oYkA8Qr2_ROxt7zxm7GG1DMWk7E/view?usp=drivesdk" }],
+        "img": "previews/g5.jpg",
+        "color": "e07a1f"
+      },
+      {
         "id": "emi-phd3",
         "title": "Water Safety Challenge / 水域安全大挑戰",
         "who": "Group 博三三人組 · 楊尚樵、全筱曼、游祖恩",
