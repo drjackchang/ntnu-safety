@@ -668,6 +668,17 @@ const DATA = {
         ],
         "img": "previews/grad-hung.jpg",
         "color": "c2410c"
+      },
+      {
+        "id": "grad-115-chiu",
+        "title": "火災逃生教育模擬遊戲",
+        "who": "衛教碩二 邱詩婷",
+        "topic": "火災安全（國中一年級）",
+        "semester": "115-1",
+        "link": "https://sites.google.com/view/61405013efiresafe/full-page-embed",
+        "plans": [{ "label": "教案 (PDF)", "url": "files/Grad_Lesson_Plan_Chiu_Shih-Ting.pdf" }],
+        "img": "previews/grad-chiu.jpg",
+        "color": "9a3412"
       }
     ],
     "presentations": null
