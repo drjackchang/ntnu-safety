@@ -631,13 +631,13 @@ const DATA = {
       },
       {
         "id": "grad-115-chang",
-        "title": "數位迷城：你正在被設局！",
+        "title": "數位迷城：V0–V5 雲端教學",
         "who": "張舒婷",
         "topic": "資訊安全（國小三、四年級）",
         "semester": "115-1",
-        "link": "games/digital-maze.html",
+        "link": "https://pigtin0803.github.io/knowalgo/slides/",
         "plans": [],
-        "img": "previews/grad-chang.jpg",
+        "img": "previews/grad-chang.jpg?v=2",
         "color": "4b2e83"
       },
       {
